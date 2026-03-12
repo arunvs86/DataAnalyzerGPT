@@ -1,0 +1,46 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the dataset
+df = pd.read_csv('titanic.csv')
+
+# Check the data
+print("Dataset shape:", df.shape)
+print("\nFirst few rows:")
+print(df.head())
+
+# Count survived and died
+# Assuming 'Survived' column exists with 1 for survived and 0 for died
+if 'Survived' in df.columns:
+    survival_counts = df['Survived'].value_counts().sort_index()
+    
+    # Create labels for better readability
+    labels = ['Died', 'Survived']
+    values = [survival_counts[0], survival_counts[1]]
+    
+    # Create bar chart
+    plt.figure(figsize=(10, 6))
+    bars = plt.bar(labels, values, color=['#d62728', '#2ca02c'], alpha=0.8, edgecolor='black')
+    
+    # Add value labels on top of bars
+    for bar in bars:
+        height = bar.get_height()
+        plt.text(bar.get_x() + bar.get_width()/2., height,
+                f'{int(height)}',
+                ha='center', va='bottom', fontsize=12, fontweight='bold')
+    
+    # Customize the chart
+    plt.title('Titanic Passengers: Survived vs Died', fontsize=16, fontweight='bold')
+    plt.xlabel('Status', fontsize=12, fontweight='bold')
+    plt.ylabel('Number of Passengers', fontsize=12, fontweight='bold')
+    plt.grid(axis='y', alpha=0.3)
+    
+    # Save the figure
+    plt.savefig('output.png', dpi=300, bbox_inches='tight')
+    print("\nGraph saved as output.png")
+    print(f"\nSummary:")
+    print(f"Died: {values[0]} passengers")
+    print(f"Survived: {values[1]} passengers")
+    print("Task completed successfully!")
+else:
+    print("Error: 'Survived' column not found in the dataset")

@@ -1,0 +1,9 @@
+import pandas as pd
+
+# Load the CSV file
+df = pd.read_csv('data.csv')
+
+# Get the total number of rows
+total_rows = len(df)
+
+print(f"Total number of rows in the dataset: {total_rows}")

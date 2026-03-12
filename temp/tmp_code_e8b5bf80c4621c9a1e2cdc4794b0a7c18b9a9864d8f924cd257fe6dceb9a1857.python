@@ -1,0 +1,9 @@
+import pandas as pd
+
+# Load the dataset
+df = pd.read_csv('titanic.csv')
+
+# Get the number of columns
+num_columns = len(df.columns)
+print(f"Total number of columns: {num_columns}")
+print(f"Column names: {list(df.columns)}")

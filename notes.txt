@@ -1,0 +1,3 @@
+1. Create a virutal env
+2. Add dependencies,frameworks and libraries in requirements.txt
+3. Go to the documentation for whatever you're using and building
